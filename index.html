@@ -511,7 +511,7 @@ if(a!=='reset')S.conf=false;if(a!=='wjoin')S.err=null;if(['theme','fs','tg','res
 document.addEventListener('keydown',e=>{if(S.view!=='app'||S.role!=='stu'||S.tab==='set'||S.tab==='worlds')return;if(/^[1-4]$/.test(e.key)&&!S.done){S.sel=+e.key-1;draw()}else if(e.key==='Enter'){if(S.done)newQ();else if(S.sel!==null)chk();draw()}});
 document.addEventListener('input',e=>{const k=e.target.dataset.in;if(!k)return;const v=e.target.value;if(k==='name'||k==='names')S.wf[k]=v;else if(k==='ln')S.ld.n=v;else if(k==='lc')S.ld.c=v;else if(k==='nm')S.nm=v;else S.jn[k.slice(2)]=v;const m=$('[data-a="wmake"]');if(m)m.disabled=!S.wf.name.trim()});
 // ===== Вход через Google =====
-const GCID='ВСТАВЬТЕ_СЮДА_GOOGLE_CLIENT_ID.apps.googleusercontent.com';
+const GCID='460375835487-58t2r8k4vcsqmj9gkmn56upmfl8k8jm4.apps.googleusercontent.com';
 let gInit=false;
 function jwt(tk){const p=tk.split('.')[1].replace(/-/g,'+').replace(/_/g,'/');return JSON.parse(decodeURIComponent(atob(p).split('').map(c=>'%'+('00'+c.charCodeAt(0).toString(16)).slice(-2)).join('')))}
 function onGoogle(r){try{const u=jwt(r.credential);S.me=u.name||u.given_name||u.email;S.email=u.email;S.pic=u.picture||'';S.gid=u.sub;S.guest=false;S.gerr=false;if(S.tot){S.view='app';S.tab='prog'}else{S.view='trial';S.ti=0;S.ta=[]}save()}catch(e){S.gerr=true}draw()}
